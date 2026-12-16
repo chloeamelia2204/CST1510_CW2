@@ -1,8 +1,8 @@
 <div align="center">
 
-# Project Name
+# COVID-19 Data Explorer
 
-**One-line description of what the app does and who it is for.**
+**An interactive web application that emphasises data analysis and visualisation, allowing users to search, filter and manage COVID-19 data.**
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
