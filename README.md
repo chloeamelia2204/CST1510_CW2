@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Live App](https://your-app.streamlit.app) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/your-username/your-repo/issues)
+[Live App](https://cst1510cw2git-zjgdpsd6ytutxs6ur8izkh.streamlit.app/Ask_AI) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/chloeamelia2204/CST1510_CW2/issues)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
@@ -29,8 +29,8 @@ The app uses data from COVID-19 dataset, available at : https://disease.sh/v3/co
 - **Data page** – filters, metrics and charts built with Streamlit
 - **Dashboard page** - Visualisations and Interactive Charts of the statistics
 - **Manage page** - allows users to add, edit and delete records.
-- **AI chat page** – ask questions about the data using *(name the AI service)*
-- **External data** – fetched and loaded automatically from *(API / CSV / web)*
+- **AI chat page** – ask questions about the data using *(Groq API)*
+- **External data** – fetched and loaded automatically from *(disease.sh API - https://disease.sh/v3/covid-19/countries)*
 
 ## Tech Stack
 
@@ -48,7 +48,7 @@ The app uses data from COVID-19 dataset, available at : https://disease.sh/v3/co
 **Prerequisites:** Python 3.11+ and Git.
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
+git clone https://github.com/chloeamelia2204/CST1510_CW2.git
 cd your-repo
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -63,15 +63,15 @@ streamlit run main.py
 API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
 
 ```toml
-API_KEY = "your-key-here"
+AI_API_KEY = "your-key-here"
 ```
 
 ## Usage
 
 1. **Register** a new account and **log in**.
 2. Open the **Data** page to explore, filter and chart the data.
-3. Add, edit or delete records.
-4. Open the **Chat AI** page to ask questions about the data.
+3. Add, edit or delete records in **Manage**.
+4. Open the **Ask AI** page to ask questions about the data.
 
 <img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
 
@@ -96,6 +96,7 @@ CST1510_CW2/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+|__ docs/               # Projects screenshots
 ```
 
 ## Security
@@ -113,15 +114,20 @@ To deploy on **Streamlit Community Cloud**:
 2. Create a new app at [share.streamlit.io](https://share.streamlit.io) and select `main.py`.
 3. Paste the contents of `secrets.toml` under *Settings → Secrets*.
 
-*If you do not deploy, delete this section and the Live App link above.*
 
 ## Author
 
-ALLAS Chloé Marie Amélia· M01126339 · [GitHub](https://github.com/your-username)
+ALLAS Chloé Marie Amélia· M01126339 · [GitHub](https://github.com/chloeamelia2204/CST1510_CW2)
 Built for **CST1510**, Middlesex University.
 
 ## Acknowledgements
 
-- **Data:** *name and link to the data source*
-- **Libraries:** [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** *state what you used it for, or "Not used"*
+- **Data:** *disease.sh COVID-19 API https://disease.sh/v3/covid-19/countries*
+- **Libraries:** [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/), [Plotly](https://plotly.com/python/), [requests](https://requests.readthedocs.io/)
+- **Generative AI:** *ChatGPT: To research websites that would guide my understanding on how to change background colour. To help me understand some bugs that I encountered*
+
+## References
+- **Documentations:** MDN Web Docs (n.d.) <hex-color>. Available at: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color (Accessed: December 12)
+Plotly (n.d.) Map configuration and styling. Available at: https://plotly.com/python/map-configuration/ (Accessed: December 12)
+ Streamlit (n.d.) st.plotly_chart. Available at: https://docs.streamlit.io/develop/api-reference/charts/st.plotly_chart  (Accessed: December 12)
+  Streamlit (n.d.) ‘st.markdown’. Streamlit Documentation. Available at: https://docs.streamlit.io/develop/api-reference/text/st.markdown (Accessed: December 12)
