@@ -8,7 +8,7 @@ pages/2_Dashboard.py - Week 11: numbers and charts about the data.
 import streamlit as st
 from app_model.db import connect_database
 from app_model.records import get_all_records
-from app_model.session import require_login
+from app_model.session import session
 import plotly.express as px
 
 # Sets the page configuration
@@ -43,7 +43,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-require_login() # calls the login function to check if user is logged in
+session.require_login() # calls the login function to check if user is logged in
 
 st.title("Dashboard Insights")
 # Displays the introduction to the page using markdown

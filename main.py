@@ -8,7 +8,7 @@ import streamlit as st # used to build websites using python
 import re # used to check if a specific text is following a pattern
 from app_model.db import connect_database #opens the connection to the database
 from app_model.schema import create_user_table # creates a table if it does not already exists and store the users
-from app_model.session import init_session, log_in, log_out #  stores who looged in and who logged out
+from app_model.session import session #  stores who looged in and who logged out
 from app_model.users import get_user, login_user, register_user, get_security, verify_security_answer, update_password # stores everything about the user
 
 
@@ -81,7 +81,7 @@ def password_strength(password): # a function that defines the strength of our c
 
 #sets the page configuration
 st.set_page_config(page_title="CST1510 COVID-19 Dashboard", layout="wide") #uses full page width to show the title on the browser tab
-init_session()
+session.init_session()
 
 conn = connect_database() # opens the connection to the database
 create_user_table(conn) # make sure the table exists
@@ -128,7 +128,7 @@ if st.session_state["logged_in"]: # Shows welcoming message if user is logged in
 
     st.success(f"You are logged in as {st.session_state['username']}.") # displays green logged in message with the username
     if st.button("Log out"):
-        log_out() # adds log out button
+        session.log_out() # adds log out button
         st.rerun() # whole page is rerunned every time a button is clicked
 
 else: # for people who are not logged in, when logged_in = False
@@ -161,7 +161,7 @@ else: # for people who are not logged in, when logged_in = False
             ok, message = login_user(conn, username, password) # ok is either True or False and a text message
             if ok:
                 user = get_user(conn, username.strip()) #gets the user's row from the database
-                log_in(user[1], user[3]) # the username and role stored/saved in the database
+                session.log_in(user[1], user[3]) # the username and role stored/saved in the database
                 st.rerun() # rerun the whole page
             else:
                 st.error(message) # shows a red box with a problem

@@ -9,11 +9,11 @@ import streamlit as st # Imported to create the web interface
 from app_model.ai import AI_PROVIDER, ask_ai
 from app_model.db import connect_database
 from app_model.records import get_all_records
-from app_model.session import require_login
+from app_model.session import session
 
 # Sets the page configuration and layout
 st.set_page_config(page_title="AI Assistant", layout="wide")
-require_login()
+session.require_login()
 
 # Looks for the API key required to communicate with the AI service
 def find_api_key():

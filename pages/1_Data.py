@@ -7,7 +7,7 @@ import streamlit as st
 import plotly.express as px
 from app_model.db import connect_database
 from app_model.records import count_records, get_all_records, get_columns, search_records
-from app_model.session import require_login
+from app_model.session import session
 
 # Set the page configuration with a title and the page use the full page width
 st.set_page_config(page_title="COVID- 19 Data", layout="wide")
@@ -44,7 +44,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-require_login() # calls the function to prevent those who are not logged in from accessing the data page
+session.require_login() # calls the function to prevent those who are not logged in from accessing the data page
 # Displays the page title and description
 st.title("Covid-19 Data")
 st.write( " This page allows you to explore the COVID-19 records of different countries."

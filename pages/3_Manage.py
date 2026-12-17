@@ -8,7 +8,7 @@ import streamlit as st
 # Import functions from app_model
 from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
-from app_model.session import require_login
+from app_model.session import session
 
 # Sets the page configuration
 st.set_page_config(page_title="Manage COVID-19 DATA", layout="wide")
@@ -52,7 +52,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-require_login() # calls the function to check if user has logged in
+session.require_login() # calls the function to check if user has logged in
 
 st.title("Manage the data")
 conn = connect_database()
