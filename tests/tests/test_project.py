@@ -25,32 +25,37 @@ def make_records(tmp_path):
     pd.DataFrame({"name": ["a", "b"], "score": [1.0, 2.0]}).to_sql("records", conn, index=False)
     return conn
 
-
+def sign_up(conn, username="sarah", password="longenough1"):
+    """Register a test user, filling in the extra details."""
+    return register_user(
+        conn, username, password,
+        "Sarah", "Cameron", "sarah@example.com", "12345678",
+        "Favourite colour?", "purple"
+    )
 # ---- users ---------------------------------------------------------------------
 
 def test_register_then_login(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "longenough1")[0] is True
-    assert login_user(conn, "anna", "longenough1")[0] is True
+    assert sign_up(conn)[0] is True
+    assert login_user(conn, "sarah", "longenough1")[0] is True
 
 
 def test_wrong_password_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert login_user(conn, "anna", "not-the-password")[0] is False
+    sign_up(conn)
+    assert login_user(conn, "sarah", "not-the-password")[0] is False
 
 
 def test_duplicate_username_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert register_user(conn, "ANNA", "longenough1")[0] is False
+    sign_up(conn)
+    assert sign_up(conn, "SARAH")[0] is False
 
 
 def test_password_is_not_stored_as_plain_text(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert "longenough1" not in get_user(conn, "anna")[2]
-
+    sign_up(conn)
+    assert "longenough1" not in get_user(conn, "sarah")[2]
 
 # ---- data ----------------------------------------------------------------------
 
