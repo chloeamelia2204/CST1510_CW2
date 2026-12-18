@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Live App](https://cst1510cw2git-zjgdpsd6ytutxs6ur8izkh.streamlit.app/Ask_AI) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/chloeamelia2204/CST1510_CW2/issues)
+[Live App](https://cst1510cw2git-zjgdpsd6ytutxs6ur8izkh.streamlit.app/Ask_AI) · [Demo Video](https://drive.google.com/file/d/1vBMNYkk1IasMzj5f4AzY0ukdesmyRXxY/view?usp=drive_link) · [Report a Bug](https://github.com/chloeamelia2204/CST1510_CW2/issues)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
